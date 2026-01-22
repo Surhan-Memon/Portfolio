@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surhan Mehak Memon | Data Science Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --accent: #38bdf8;
+      --text: #f3f4f6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.4; overflow-x: hidden; }
+    #canvas { position: fixed; top:0; left:0; z-index: -1; opacity: 0.4; }
+
+    header { height: 60vh; display: flex; flex-direction: column; justify-content: center; padding: 0 10%; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 8vw, 5rem); line-height: 1; background: linear-gradient(to right, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { font-size: 1.2rem; color: var(--accent); margin: 10px 0; font-weight: 500; }
+    nav { margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap; }
+    nav a { padding: 8px 16px; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 50px; text-decoration: none; color: white; font-size: 0.8rem; transition: 0.3s; background: rgba(255,255,255,0.05); }
+    nav a:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+    section { padding: 40px 10%; }
+    h2 { font-family: 'Space Grotesk', sans-serif; margin-bottom: 20px; font-size: 1.8rem; display: flex; align-items: center; gap: 10px; }
+    h2::after { content: ""; height: 1px; flex-grow: 1; background: linear-gradient(to right, var(--accent), transparent); }
+
+    .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(150px, auto); gap: 15px; }
+    .card { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; backdrop-filter: blur(12px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; }
+    .card:hover { transform: scale(1.02); border-color: var(--accent); box-shadow: 0 0 30px rgba(56, 189, 248, 0.2); }
+    .span-2 { grid-column: span 2; }
+    .row-2 { grid-row: span 2; }
+    .skills-flex { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag { background: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 4px 12px; border-radius: 6px; font-size: 0.8rem; text-decoration: none; text-align: center; border: 1px solid rgba(56, 189, 248, 0.2); }
+    .project-title { font-weight: 700; margin-bottom: 8px; color: #fff; font-size: 1.1rem; }
+    .project-desc { font-size: 0.85rem; opacity: 0.8; }
+    canvas.graph { width: 100%; height: 200px; margin-top: 10px; margin-bottom: 5px; }
+
+    @media (max-width: 900px) { .bento-grid { grid-template-columns: repeat(2, 1fr); } .span-2 { grid-column: span 2; } }
+    @media (max-width: 600px) { .bento-grid { grid-template-columns: 1fr; } .span-2 { grid-column: span 1; } }
+
+    footer { text-align: center; padding: 40px; font-size: 0.8rem; opacity: 0.6; }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<header>
+  <div class="hero-sub" data-aos="fade-down">Aspiring Data Scientist</div>
+  <h1 data-aos="fade-right">Surhan Mehak Memon</h1>
+  <p style="max-width: 600px; margin-top: 15px; opacity: 0.8;">Electronics Student at MUET. Expert in cleaning messy data and building visual stories from raw numbers. Passionate about Machine Learning and transforming data into actionable insights.</p>
+  <nav data-aos="fade-up">
+    <a href="#projects">Work</a>
+    <a href="#skills">Toolbox</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about" data-aos="fade-up">
+  <div class="card span-2">
+    <h2>About Me</h2>
+    <p class="project-desc">I'm Surhan Mehak Memon, an Electronics student passionate about Data Science and Machine Learning. I love transforming messy datasets into insights, building models, and creating compelling visual stories. My data story began with curiosity about how devices work and evolved into analyzing real-world datasets to uncover patterns, trends, and actionable insights.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Featured Projects</h2>
+  <div class="bento-grid">
+    <div class="card span-2 row-2" data-aos="zoom-in">
+      <div class="project-title">Amazon Product Sentiment</div>
+      <p class="project-desc">Analyzed Amazon product reviews to understand customer opinions and rating trends. Cleaned and processed review data, and performed basic text and rating analysis to extract useful insights.</p>
+      <canvas id="amazonChart" class="graph"></canvas>
+    </div>
+    <div class="card span-2 row-2" data-aos="zoom-in">
+      <div class="project-title">Household Power Consumption</div>
+      <p class="project-desc">This project analyzes the household electricity consumption dataset collected from December 2006 to December 2008. The dataset contains nine columns, including Date, Time, Global_active_power, Global_reactive_power, Voltage, Global_intensity, and three sub-metering readings. The main objective of this analysis is to understand energy usage patterns over time and identify trends in consumption. Exploratory Data Analysis (EDA) was performed to summarize data characteristics, handle missing values, and visualize appliance usage over time.</p>
+      <canvas id="energyChart" class="graph"></canvas>
+    </div>
+    <div class="card row-2" data-aos="fade-up">
+      <div class="project-title">Spotify Trends</div>
+      <p class="project-desc">Analyzed and visualized a Spotify dataset to explore trends in songs, artists, genres, and popularity. Cleaned and processed data using Python (Pandas) and created charts to show top genres, most-streamed artists, and song trends.</p>
+      <canvas id="spotifyChart" class="graph"></canvas>
+    </div>
+    <div class="card" data-aos="fade-left">
+      <div class="project-title">Netflix EDA</div>
+      <p class="project-desc">Analyzed a Netflix titles dataset to explore trends in movies and TV shows, including genres and release years. Cleaned and organized data using Python (Pandas), handled missing values, and calculated key metrics like titles per genre and content type proportions.</p>
+      <canvas id="netflixChart" class="graph"></canvas>
+    </div>
+    <div class="card" data-aos="fade-left">
+      <div class="project-title">Global Weather Resiprosity</div>
+      <p class="project-desc">Analyzed and visualized a global weather dataset to study temperature, rainfall, and climate trends. Cleaned and processed data using Python (Pandas) and created charts for key metrics like average temperature, rainfall patterns, and extreme weather events.</p>
+      <canvas id="weatherChart" class="graph"></canvas>
+    </div>
+    <div class="card" data-aos="fade-up">
+      <div class="project-title">IT Support Ticket Analysis</div>
+      <p class="project-desc">Analyzed an IT support ticket dataset to study common technical issues and request trends. Cleaned and organized data using Python (Pandas), calculated key metrics like tickets per category and average resolution time, and strengthened data analysis and problem-solving skills with real-world data.</p>
+      <canvas id="itChart" class="graph"></canvas>
+    </div>
+    <div class="card" data-aos="fade-up">
+      <div class="project-title">COVID-19 Analysis</div>
+      <p class="project-desc">Analyzed a COVID-19 dataset to track cases, recoveries, and trends. Cleaned and organized data using Python (Pandas), handled missing values, and calculated key metrics such as total cases, daily new cases, and mortality rates.</p>
+      <canvas id="covidChart" class="graph"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="skills" data-aos="fade-up">
+  <h2>Technical Toolbox</h2>
+  <div class="card">
+    <div class="skills-flex">
+      <span class="skill-tag">Python</span><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span>
+      <span class="skill-tag">Matplotlib</span><span class="skill-tag">Seaborn</span><span class="skill-tag">Excel</span>
+      <span class="skill-tag">EDA</span><span class="skill-tag">Data Cleaning</span>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="bento-grid">
+    <div class="card span-2">
+      <h2>Certifications</h2>
+      <ul style="list-style: none; font-size: 0.9rem;">
+        <li style="margin-bottom:10px;">🏆 <strong>Data Science with Python</strong> – Simplilearn</li>
+        <li style="margin-bottom:10px;">🤖 <strong>Artificial Intelligence</strong> – FutureLearn</li>
+        <li>📊 <strong>Data Scientist Track</strong> – DataCamp (Ongoing)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="card span-2" data-aos="fade-up">
+    <div class="skills-flex" style="flex-direction: column; gap: 10px;">
+      <a href="mailto:memonsurhan9@gmail.com" class="skill-tag">📧 memonsurhan9@gmail.com</a>
+      <a href="https://www.linkedin.com/in/surhan-memon-a755222b8/" target="_blank" class="skill-tag">🔗 LinkedIn</a>
+      <a href="https://github.com/Surhan-Memon" target="_blank" class="skill-tag">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Surhan Mehak Memon | Built with code & curiosity</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height, particles;
+  function init() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    particles = [];
+    for(let i = 0; i < 50; i++) {
+      particles.push({ x: Math.random()*width, y: Math.random()*height, vx: Math.random()*0.5-0.25, vy: Math.random()*0.5-0.25, size: Math.random()*2 });
+    }
+  }
+  function draw() {
+    ctx.clearRect(0,0,width,height);
+    ctx.fillStyle = '#38bdf8';
+    particles.forEach(p => { ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill(); p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>width)p.vx*=-1; if(p.y<0||p.y>height)p.vy*=-1; });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', init);
+  init(); draw();
+
+  // Charts
+  new Chart(document.getElementById('amazonChart'), { type:'bar', data:{ labels:['Positive','Neutral','Negative'], datasets:[{ label:'Sentiment', data:[1200,500,300], backgroundColor:['#38bdf8','#818cf8','#f87171'] }] }, options:{ responsive:true, plugins:{ legend:{ display:false } }, layout:{ padding:{ bottom:0 } } } });
+  new Chart(document.getElementById('energyChart'), { type:'line', data:{ labels:['Dec 2006','Jun 2007','Dec 2007','Jun 2008','Dec 2008'], datasets:[{ label:'Global Active Power', data:[1.5,2.0,1.8,2.2,1.7], borderColor:'#38bdf8', fill:false }] }, options:{ responsive:true } });
+  new Chart(document.getElementById('spotifyChart'), { type:'line', data:{ labels:['Jan','Feb','Mar','Apr','May'], datasets:[{ label:'Streams', data:[200,400,300,500,450], borderColor:'#38bdf8', fill:false }] }, options:{ responsive:true } });
+  new Chart(document.getElementById('netflixChart'), { type:'doughnut', data:{ labels:['Drama','Comedy','Action','Documentary'], datasets:[{ data:[50,30,40,20], backgroundColor:['#38bdf8','#818cf8','#fbbf24','#f87171'] }] }, options:{ responsive:true } });
+  new Chart(document.getElementById('weatherChart'), { type:'line', data:{ labels:['Jan','Feb','Mar','Apr','May','Jun'], datasets:[{ label:'Avg Temp', data:[5,7,10,15,20,25], borderColor:'#38bdf8', fill:false }] }, options:{ responsive:true } });
+  new Chart(document.getElementById('itChart'), { type:'line', data:{ labels:['Week1','Week2','Week3','Week4'], datasets:[{ label:'Tickets Resolved', data:[20,30,25,35], borderColor:'#38bdf8', fill:false }] }, options:{ responsive:true } });
+  new Chart(document.getElementById('covidChart'), { type:'bar', data:{ labels:['Jan','Feb','Mar','Apr','May'], datasets:[{ label:'Cases', data:[1000,2000,1500,3000,2500], backgroundColor:'#38bdf8' }] }, options:{ responsive:true } });
+</script>
+
+</body>
+</html>
